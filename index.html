@@ -1,14 +1,32 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="verificando">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="https://bettersclicks.com/api/v1/tracker.js?id=01a22e0b-f1e3-73cf-b631-eb0fca86c37f&t=e0f32ed6764ac39c"
+
+<script>
+  // 1. Oculta el sitio desde el primer momento
+  document.documentElement.classList.add('verificando');
+
+  // 2. Solo se llama cuando el tracker confirme que terminó
+  function mostrarSitio() {
+    document.documentElement.classList.remove('verificando');
+  }
+</script>
+
+<!-- 3. El tracker -->
+<script
+  src="https://bettersclicks.com/api/v1/tracker.js?id=01a22e0b-f1e3-73cf-b631-eb0fca86c37f&t=e0f32ed6764ac39c"
   data-loading="true"
-  data-loading-bg="#0b1120"
-  data-loading-spinner="#34f5a3"
-  data-shield="true"
-  async></script>
+  data-loader-id="bc-loader-screen"
+  data-shield="true"></script>
+
+<!-- 4. Escucha el evento de fin de verificación (nombre por confirmar en la documentación del tracker) -->
+<script>
+  window.addEventListener('tracker:verified', mostrarSitio);
+  setTimeout(mostrarSitio, 9000);
+</script>
+
 <title>Helados Occidente | Barranquilla</title>
 <meta name="description" content="Helados de fruta de la costa, preparados en Barranquilla. Sabores, presentaciones, domicilios e información legal.">
 <style>
@@ -21,6 +39,37 @@
     --lulo: #4f6b2a;
     --sombra: #efe6d5;
   }
+
+  html.verificando body > *:not(#bc-loader-screen) {
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+  html.verificando body {
+    overflow: hidden !important;
+  }
+  #bc-loader-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    align-items: center;
+    justify-content: center;
+    background: #0b1120;
+  }
+  html.verificando #bc-loader-screen {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  #bc-loader-screen .bc-spinner {
+    width: 42px;
+    height: 42px;
+    border: 3px solid rgba(255,255,255,.18);
+    border-top-color: #34f5a3;
+    border-radius: 50%;
+    animation: bc-spin .8s linear infinite;
+  }
+  @keyframes bc-spin { to { transform: rotate(360deg); } }
 
   * { box-sizing: border-box; }
 
@@ -253,6 +302,8 @@
 </head>
 <body>
 
+<div id="bc-loader-screen" aria-hidden="true"><div class="bc-spinner"></div></div>
+
 <header>
   <div class="contenedor">
     <a class="marca" href="#inicio">Helados Occidente</a>
@@ -380,7 +431,7 @@
       <h2>Información legal</h2>
       <p class="actualizacion">Última actualización: 30/11/2026</p>
 
-            <div class="bloque" id="terminos">
+      <div class="bloque" id="terminos">
         <h4>1. Términos y condiciones de uso</h4>
 
         <h4>1.1 Aceptación</h4>
@@ -469,7 +520,7 @@
         <p>Si un pedido se cancela por causa imputable a Helados Occidente, o si hay un pago duplicado, la devolución se hará por el mismo medio de pago en máximo treinta (30) días calendario.</p>
 
         <h4>3.6 Cómo solicitar</h4>
-        <p>Las solicitudes se hacen por WhatsApp o por WhatsApp al <span class="marcador">+57 [NÚMERO]</span>, indicando número de pedido, nombre y descripción del problema.</p>
+        <p>Las solicitudes se hacen por WhatsApp al <span class="marcador">+57 [NÚMERO]</span>, indicando número de pedido, nombre y descripción del problema.</p>
       </div>
 
       <div class="bloque" id="envios">
@@ -502,7 +553,7 @@
   <div class="contenedor">
     <span>© 2026 Helados Occidente. Hecho en Barranquilla.</span>
     <nav>
-      <a href="#identidad">Identificación</a>
+      <a href="#legal">Información legal</a>
       <a href="#terminos">Términos</a>
       <a href="#privacidad">Privacidad</a>
       <a href="#devoluciones">Devoluciones</a>
